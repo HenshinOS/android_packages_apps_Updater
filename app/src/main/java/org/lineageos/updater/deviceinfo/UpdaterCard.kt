@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,10 +26,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ShaderBrush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.layer.CompositingStrategy
@@ -253,24 +254,20 @@ fun UpdaterCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(SettingsDimension.paddingLarge),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.lineage_mark_tight),
+                        painter = painterResource(R.drawable.henshin_orbital_mark),
                         contentDescription = stringResource(R.string.brand_name),
-                        modifier = Modifier
-                            .width(markWidth)
-                            .alignBy { it.measuredHeight },
-                        contentScale = ContentScale.FillWidth,
-                        // Brand guide: "Use white when on dark backgrounds".
-                        colorFilter = ColorFilter.tint(onBrandColor),
+                        modifier = Modifier.size(markHeight * 1.45f),
+                        contentScale = ContentScale.Fit,
                     )
 
-                    Spacer(modifier = Modifier.width(markWidth * VERSION_MARK_SPACING_RATIO))
+                    Spacer(modifier = Modifier.width(SettingsSpace.small2))
 
                     Text(
                         text = buildVersion,
                         style = versionStyle,
-                        modifier = Modifier.alignByBaseline(),
                     )
                 }
 

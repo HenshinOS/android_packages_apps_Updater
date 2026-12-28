@@ -17,7 +17,10 @@ class UpdatesNetworkDataSource(private val context: Context) {
     private val serverUrl: String
         get() {
             val base = DeviceInfoUtils.updaterUri.trim().ifEmpty {
-                context.getString(R.string.updater_server_url)
+                context.getString(R.string.updater_server_url).trim()
+            }
+            if (base.isEmpty()) {
+                return ""
             }
             require(base.startsWith("https://")) {
                 "Update server URL must use HTTPS: $base"
@@ -34,8 +37,12 @@ class UpdatesNetworkDataSource(private val context: Context) {
         .build()
 
     fun fetchUpdates(): List<NetworkUpdate> {
+        val url = serverUrl
+        if (url.isEmpty()) {
+            return emptyList()
+        }
         val request = Request.Builder()
-            .url(serverUrl)
+            .url(url)
             .build()
 
         val responseBody = client.newCall(request).execute().use { response ->
