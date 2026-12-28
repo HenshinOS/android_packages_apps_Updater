@@ -61,6 +61,13 @@ public class UpdateImporter {
         return onPicked(data.getData());
     }
 
+    public boolean importFromUri(Uri uri) {
+        if (uri == null) {
+            return false;
+        }
+        return onPicked(uri);
+    }
+
     @SuppressWarnings("ResultOfMethodCallIgnored")
     private boolean onPicked(Uri uri) {
         callbacks.onImportStarted();

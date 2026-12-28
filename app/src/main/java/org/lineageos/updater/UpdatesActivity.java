@@ -32,6 +32,8 @@ import java.util.Objects;
 
 public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateImporter.Callbacks {
 
+    public static final String ACTION_LOCAL_UPDATE = "org.lineageos.updater.ACTION_LOCAL_UPDATE";
+
     private UpdaterService mUpdaterService;
     private BroadcastReceiver mBroadcastReceiver;
 
@@ -79,6 +81,28 @@ public class UpdatesActivity extends UpdatesScaffoldActivity implements UpdateIm
             }
         });
 
+        if (savedInstanceState == null) {
+            handleLocalUpdateIntent(getIntent());
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleLocalUpdateIntent(intent);
+    }
+
+    private void handleLocalUpdateIntent(@Nullable Intent intent) {
+        if (intent == null || !ACTION_LOCAL_UPDATE.equals(intent.getAction())) {
+            return;
+        }
+        final Uri uri = intent.getData();
+        if (uri != null) {
+            mUpdateImporter.importFromUri(uri);
+        } else {
+            mUpdateImporter.openImportPicker();
+        }
     }
 
     @Override
